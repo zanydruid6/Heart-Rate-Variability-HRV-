@@ -1,64 +1,73 @@
+<p align="center">
+  <img src="cover.png" alt="Heart Rate Variability (HRV) cover" width="100%">
+</p>
 
-## Requirements
+<h1 align="center">Heart Rate Variability (HRV)</h1>
 
-- MATLAB R2023b (or similar)
-- Signal Processing Toolbox (optional for filtering)
+<p align="center">
+![Language](https://img.shields.io/badge/Language-MATLAB-orange)
+![GitHub stars](https://img.shields.io/github/stars/zanydruid6/Heart-Rate-Variability-HRV-?style=social)
+![GitHub forks](https://img.shields.io/github/forks/zanydruid6/Heart-Rate-Variability-HRV-?style=social)
+![Last commit](https://img.shields.io/github/last-commit/zanydruid6/Heart-Rate-Variability-HRV-)
+</p>
 
-## Methodology
+<p align="center">
+  <strong>By Hafizur Rahman Chowdhury</strong> &middot; <a href="https://github.com/zanydruid6/Heart-Rate-Variability-HRV-">github.com/zanydruid6/Heart-Rate-Variability-HRV-</a>
+</p>
 
-### 1. Data Acquisition
-- **Recording Duration**: ~24 hours
-- **Sampling Frequency**: 128 Hz
-- **Data Type**: Beat annotations (sample indices) from automated Holter monitoring
+---
 
-### 2. Preprocessing
-- Converted sample indices to temporal scale (seconds) using sampling frequency
-- Calculated RR intervals as first-order difference of beat timestamps
-- Converted intervals to milliseconds for clinical interpretation
-- **Note**: No artifact correction applied (raw automated detection output preserved)
+## Overview
 
-### 3. Time-Domain Analysis
+Heart rate variability analysis of approximately 24-hour Holter monitoring beat annotations in MATLAB. Sample indices (128 Hz) are converted to RR intervals, then analysed in the time domain, geometrically, and with a nonlinear Poincare plot. No artifact correction was applied, so the raw automated detection output is preserved.
 
-| Index | Description | Clinical Significance |
-|-------|-------------|----------------------|
-| **SDNN** | Standard deviation of NN intervals | Total HRV power |
-| **SDANN** | SD of 5-minute mean NN intervals | Long-term circadian variations |
-| **rMSSD** | Root mean square of successive differences | Parasympathetic (vagal) activity |
-| **pNN50** | Percentage of adjacent NN intervals >50ms | Additional vagal tone marker |
+## Features
 
-### 4. Geometric Analysis
-- **NN Histogram**: Sample density distribution of NN intervals
-- **Visualization**: Unimodal distribution with slight skew
-- **Advantage**: Robust against missing beat artifacts (triangular methods)
+- **Time-domain indices:** SDNN, SDANN (5-minute means), rMSSD, and pNN50
+- **Geometric analysis:** NN interval histogram, robust against missing-beat artifacts
+- **Nonlinear analysis:** Poincare plot with SD1 (short-term, vagal) and SD2 (long-term) interpretation
+- **Diurnal rhythm:** longer RR intervals at night (23:00 to 07:00) with parasympathetic dominance, shorter intervals and sympathetic activation in daytime
+- **Artifact observation:** missing beats appear as sharp spikes (doubled RR intervals)
 
-### 5. Non-Linear Analysis
-- **Poincare Plot**: Each RR interval plotted against the subsequent interval
-- **Interpretation**: 
-  - Width (SD1): Short-term variability (vagal modulation)
-  - Length (SD2): Long-term variability (total HRV)
-- **Healthy Pattern**: Comet-shaped distribution along identity line
+## Tech Stack
 
-## Results
+| Area | Tools |
+|---|---|
+| Language | MATLAB R2023b or similar |
+| Toolbox | Signal Processing Toolbox (optional, for filtering) |
+| Data | Beat annotations from automated Holter monitoring, about 24 hours at 128 Hz |
+| Key files | `A4Hafiz.m`, `A4_data.mat` |
 
-### Key Findings
+## Results Reported in the Original Project
 
-| Measure | Calculated | Reference Range (Healthy) |
-|---------|------------|--------------------------|
-| **SDNN** | 145.2 ms | 141 ± 39 ms |
-| **SDANN** | 128.1 ms | 127 ± 35 ms |
-| **rMSSD** | 29.5 ms | 27 ± 12 ms |
-| **pNN50** | 4.1% | >3% |
+| Measure | Calculated | Reference range (healthy) |
+|---|---|---|
+| SDNN | 145.2 ms | 141 +/- 39 ms |
+| SDANN | 128.1 ms | 127 +/- 35 ms |
+| rMSSD | 29.5 ms | 27 +/- 12 ms |
+| pNN50 | 4.1% | above 3% |
 
-### Diurnal Rhythm
-- **Night-time (23:00-07:00)**: Longer RR intervals, parasympathetic dominance
-- **Daytime**: Shorter RR intervals, sympathetic activation, rapid fluctuations
+## How to Run
 
-### Artifact Detection
-- "Missing beats" observed as sharp spikes (doubling of RR intervals)
-- Geometric methods proved robust against these automated detection errors
-
-## Usage
-
-1. Clone the repository:
 ```bash
-git clone https://github.com/zanydruid6/hrv-analysis.git
+git clone https://github.com/zanydruid6/Heart-Rate-Variability-HRV-.git
+```
+
+1. Open MATLAB and navigate to the cloned folder.
+2. Run `A4Hafiz.m` with `A4_data.mat` in the same folder to reproduce the preprocessing, indices, histogram, and Poincare plot.
+
+## Repository Contents
+
+- `A4Hafiz.m` - HRV analysis script
+- `A4_data.mat` - beat annotation data
+- `README.md` - project documentation
+
+## Author
+
+**Hafizur Rahman Chowdhury**
+Medical Physics and Biomedical Instrumentation, Tampere University
+GitHub: [@zanydruid6](https://github.com/zanydruid6)
+
+## Disclaimer
+
+This project is for educational and research purposes only. It is not a medical device and must not be used for clinical diagnosis, treatment, or patient care decisions. Always validate results with qualified professionals and appropriate clinical tools.
